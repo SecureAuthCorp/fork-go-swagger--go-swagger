@@ -308,7 +308,7 @@ func (s *scanCtx) PkgForPath(pkgPath string) (*packages.Package, bool) {
 }
 
 func (s *scanCtx) DeclForType(t types.Type) (*entityDecl, bool) {
-	switch tpe := t.(type) {
+	switch tpe := types.Unalias(t).(type) {
 	case *types.Pointer:
 		return s.DeclForType(tpe.Elem())
 	case *types.Named:
@@ -321,7 +321,7 @@ func (s *scanCtx) DeclForType(t types.Type) (*entityDecl, bool) {
 }
 
 func (s *scanCtx) PkgForType(t types.Type) (*packages.Package, bool) {
-	switch tpe := t.(type) {
+	switch tpe := types.Unalias(t).(type) {
 	// case *types.Basic:
 	// case *types.Struct:
 	// case *types.Pointer:

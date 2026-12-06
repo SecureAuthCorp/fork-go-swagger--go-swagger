@@ -219,7 +219,7 @@ func (p *parameterBuilder) buildFromType(otpe types.Type, op *spec.Operation, se
 
 func (p *parameterBuilder) buildFromField(fld *types.Var, tpe types.Type, typable swaggerTypable, seen map[string]spec.Parameter) error {
 	debugLog("build from field %s: %T", fld.Name(), tpe)
-	switch ftpe := tpe.(type) {
+	switch ftpe := types.Unalias(tpe).(type) {
 	case *types.Basic:
 		return swaggerSchemaForType(ftpe.Name(), typable)
 	case *types.Struct:

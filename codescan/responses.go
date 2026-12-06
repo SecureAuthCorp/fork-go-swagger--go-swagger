@@ -180,7 +180,7 @@ func (r *responseBuilder) Build(responses map[string]spec.Response) error {
 
 func (r *responseBuilder) buildFromField(fld *types.Var, tpe types.Type, typable swaggerTypable, seen map[string]bool) error {
 	debugLog("build from field %s: %T", fld.Name(), tpe)
-	switch ftpe := tpe.(type) {
+	switch ftpe := types.Unalias(tpe).(type) {
 	case *types.Basic:
 		return swaggerSchemaForType(ftpe.Name(), typable)
 	case *types.Struct:
