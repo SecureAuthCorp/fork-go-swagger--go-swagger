@@ -197,7 +197,7 @@ func (p *parameterBuilder) Build(operations map[string]*spec.Operation) error {
 }
 
 func (p *parameterBuilder) buildFromType(otpe types.Type, op *spec.Operation, seen map[string]spec.Parameter) error {
-	switch tpe := otpe.(type) {
+	switch tpe := types.Unalias(otpe).(type) {
 	case *types.Pointer:
 		return p.buildFromType(tpe.Elem(), op, seen)
 	case *types.Named:
@@ -219,7 +219,7 @@ func (p *parameterBuilder) buildFromType(otpe types.Type, op *spec.Operation, se
 
 func (p *parameterBuilder) buildFromField(fld *types.Var, tpe types.Type, typable swaggerTypable, seen map[string]spec.Parameter) error {
 	debugLog("build from field %s: %T", fld.Name(), tpe)
-	switch ftpe := tpe.(type) {
+	switch ftpe := types.Unalias(tpe).(type) {
 	case *types.Basic:
 		return swaggerSchemaForType(ftpe.Name(), typable)
 	case *types.Struct:

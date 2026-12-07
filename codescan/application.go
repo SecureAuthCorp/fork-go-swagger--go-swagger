@@ -260,7 +260,7 @@ func (s *scanCtx) FindDecl(pkgPath, name string) (*entityDecl, bool) {
 							debugLog("couldn't find type info for %s", ts.Name)
 							continue
 						}
-						nt, isNamed := def.Type().(*types.Named)
+						nt, isNamed := types.Unalias(def.Type()).(*types.Named)
 						if !isNamed {
 							debugLog("%s is not a named type but a %T", ts.Name, def.Type())
 							continue
@@ -308,7 +308,7 @@ func (s *scanCtx) PkgForPath(pkgPath string) (*packages.Package, bool) {
 }
 
 func (s *scanCtx) DeclForType(t types.Type) (*entityDecl, bool) {
-	switch tpe := t.(type) {
+	switch tpe := types.Unalias(t).(type) {
 	case *types.Pointer:
 		return s.DeclForType(tpe.Elem())
 	case *types.Named:
@@ -321,7 +321,7 @@ func (s *scanCtx) DeclForType(t types.Type) (*entityDecl, bool) {
 }
 
 func (s *scanCtx) PkgForType(t types.Type) (*packages.Package, bool) {
-	switch tpe := t.(type) {
+	switch tpe := types.Unalias(t).(type) {
 	// case *types.Basic:
 	// case *types.Struct:
 	// case *types.Pointer:
@@ -550,7 +550,7 @@ func (a *typeIndex) processDecl(pkg *packages.Package, file *ast.File, n node, g
 				debugLog("couldn't find type info for %s", ts.Name)
 				continue
 			}
-			nt, isNamed := def.Type().(*types.Named)
+			nt, isNamed := types.Unalias(def.Type()).(*types.Named)
 			if !isNamed {
 				debugLog("%s is not a named type but a %T", ts.Name, def.Type())
 				continue

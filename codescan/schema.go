@@ -295,6 +295,7 @@ func (s *schemaBuilder) buildFromDecl(_ *entityDecl, schema *spec.Schema) error 
 }
 
 func (s *schemaBuilder) buildFromTextMarshal(tpe types.Type, tgt swaggerTypable) error {
+	tpe = types.Unalias(tpe)
 	if typePtr, ok := tpe.(*types.Pointer); ok {
 		return s.buildFromTextMarshal(typePtr.Elem(), tgt)
 	}
@@ -358,7 +359,7 @@ func (s *schemaBuilder) buildFromType(tpe types.Type, tgt swaggerTypable) error 
 		return s.buildFromTextMarshal(tpe, tgt)
 	}
 
-	switch titpe := tpe.(type) {
+	switch titpe := types.Unalias(tpe).(type) {
 	case *types.Basic:
 		return swaggerSchemaForType(titpe.String(), tgt)
 	case *types.Pointer:
@@ -401,7 +402,7 @@ func (s *schemaBuilder) buildFromType(tpe types.Type, tgt swaggerTypable) error 
 			tgt.Typed("string", "date-time")
 			return nil
 		}
-		if pkg.PkgPath == "encoding/json" && tio.Name() == "RawMessage" {
+		if (pkg.PkgPath == "encoding/json" && tio.Name() == "RawMessage") || (pkg.PkgPath == "encoding/json/jsontext" && tio.Name() == "Value") {
 			tgt.Typed("object", "")
 			return nil
 		}
@@ -550,7 +551,7 @@ func (s *schemaBuilder) buildFromInterface(decl *entityDecl, it *types.Interface
 	for i := 0; i < it.NumEmbeddeds(); i++ {
 		fld := it.EmbeddedType(i)
 
-		switch ftpe := fld.(type) {
+		switch ftpe := types.Unalias(fld).(type) {
 		case *types.Named:
 			o := ftpe.Obj()
 			var afld *ast.Field
@@ -560,7 +561,7 @@ func (s *schemaBuilder) buildFromInterface(decl *entityDecl, it *types.Interface
 				}
 
 				tpp := decl.Pkg.TypesInfo.Types[an.Type]
-				if tpp.Type.String() != o.Type().String() {
+				if types.Unalias(tpp.Type).String() != o.Type().String() {
 					continue
 				}
 
@@ -927,7 +928,7 @@ func (s *schemaBuilder) buildFromStruct(decl *entityDecl, st *types.Struct, sche
 
 func (s *schemaBuilder) buildAllOf(tpe types.Type, schema *spec.Schema) error {
 	debugLog("allOf %s", tpe.Underlying())
-	switch ftpe := tpe.(type) {
+	switch ftpe := types.Unalias(tpe).(type) {
 	case *types.Pointer:
 		return s.buildAllOf(ftpe.Elem(), schema)
 	case *types.Named:
@@ -974,7 +975,7 @@ func (s *schemaBuilder) buildAllOf(tpe types.Type, schema *spec.Schema) error {
 
 func (s *schemaBuilder) buildEmbedded(tpe types.Type, schema *spec.Schema, seen map[string]string) error {
 	debugLog("embedded %s", tpe.Underlying())
-	switch ftpe := tpe.(type) {
+	switch ftpe := types.Unalias(tpe).(type) {
 	case *types.Pointer:
 		return s.buildEmbedded(ftpe.Elem(), schema, seen)
 	case *types.Named:
