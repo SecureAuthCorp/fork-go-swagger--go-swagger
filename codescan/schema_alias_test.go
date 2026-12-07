@@ -28,6 +28,8 @@ func TestTypeAliasesModel(t *testing.T) {
 	assertProperty(t, &schema, "object", "raw", "", "Raw")
 	assertProperty(t, &schema, "integer", "count", "int64", "Count")
 	assertProperty(t, &schema, "string", "id", "", "ID")
+	assertProperty(t, &schema, "string", "created", "date-time", "Created")
+	assertProperty(t, &schema, "string", "updated", "date-time", "Updated")
 	assertRef(t, &schema, "item", "Item", "#/definitions/Item")
 	assertRef(t, &schema, "item_ptr", "ItemPtr", "#/definitions/Item")
 	assertArrayRef(t, &schema, "items", "Items", "#/definitions/Item")

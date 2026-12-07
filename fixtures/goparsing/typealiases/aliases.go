@@ -1,6 +1,9 @@
 package typealiases
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"time"
+)
 
 type Item struct {
 	Name string `json:"name"`
@@ -9,6 +12,8 @@ type Item struct {
 type ItemAlias = Item
 
 type CountAlias = int64
+
+type TimeAlias = time.Time
 
 type Base struct {
 	ID string `json:"id"`
@@ -25,6 +30,8 @@ type AliasedFields struct {
 	ItemPtr *ItemAlias      `json:"item_ptr"`
 	Items   []ItemAlias     `json:"items"`
 	Count   CountAlias      `json:"count"`
+	Created TimeAlias       `json:"created"`
+	Updated *TimeAlias      `json:"updated"`
 }
 
 // swagger:parameters putAliased
