@@ -328,7 +328,7 @@ func (s *schemaBuilder) buildFromTextMarshal(tpe types.Type, tgt swaggerTypable)
 		tgt.Typed("string", "date-time")
 		return nil
 	}
-	if (pkg.PkgPath == "encoding/json" && tio.Name() == "RawMessage") || (pkg.PkgPath == "encoding/json/jsontext" && tio.Name() == "Value") {
+	if pkg.PkgPath == "encoding/json" && tio.Name() == "RawMessage" {
 		tgt.Typed("object", "")
 		return nil
 	}
