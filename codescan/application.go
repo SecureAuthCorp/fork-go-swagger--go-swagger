@@ -260,7 +260,7 @@ func (s *scanCtx) FindDecl(pkgPath, name string) (*entityDecl, bool) {
 							debugLog("couldn't find type info for %s", ts.Name)
 							continue
 						}
-						nt, isNamed := def.Type().(*types.Named)
+						nt, isNamed := types.Unalias(def.Type()).(*types.Named)
 						if !isNamed {
 							debugLog("%s is not a named type but a %T", ts.Name, def.Type())
 							continue
@@ -550,7 +550,7 @@ func (a *typeIndex) processDecl(pkg *packages.Package, file *ast.File, n node, g
 				debugLog("couldn't find type info for %s", ts.Name)
 				continue
 			}
-			nt, isNamed := def.Type().(*types.Named)
+			nt, isNamed := types.Unalias(def.Type()).(*types.Named)
 			if !isNamed {
 				debugLog("%s is not a named type but a %T", ts.Name, def.Type())
 				continue

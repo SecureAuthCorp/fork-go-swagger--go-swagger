@@ -551,7 +551,7 @@ func (s *schemaBuilder) buildFromInterface(decl *entityDecl, it *types.Interface
 	for i := 0; i < it.NumEmbeddeds(); i++ {
 		fld := it.EmbeddedType(i)
 
-		switch ftpe := fld.(type) {
+		switch ftpe := types.Unalias(fld).(type) {
 		case *types.Named:
 			o := ftpe.Obj()
 			var afld *ast.Field
@@ -561,7 +561,7 @@ func (s *schemaBuilder) buildFromInterface(decl *entityDecl, it *types.Interface
 				}
 
 				tpp := decl.Pkg.TypesInfo.Types[an.Type]
-				if tpp.Type.String() != o.Type().String() {
+				if types.Unalias(tpp.Type).String() != o.Type().String() {
 					continue
 				}
 

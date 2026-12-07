@@ -51,3 +51,59 @@ type AliasedResponse struct {
 	// in: body
 	Body ItemAlias `json:"body"`
 }
+
+type Customer struct {
+	Name string `json:"name"`
+}
+
+// swagger:model customerAlias
+type CustomerAlias = Customer
+
+// swagger:model allOfAliased
+type AllOfAliased struct {
+	// swagger:allOf
+	BaseAlias
+
+	Extra string `json:"extra"`
+}
+
+// swagger:model named
+type Named interface {
+	GetName() string
+}
+
+type NamedAlias = Named
+
+// swagger:model thing
+type Thing interface {
+	NamedAlias
+
+	GetID() string
+}
+
+type CommonParams struct {
+	// in: query
+	Limit int64 `json:"limit"`
+}
+
+type CommonParamsAlias = CommonParams
+
+// swagger:parameters listAliased
+type EmbeddedAliasParams struct {
+	CommonParamsAlias
+
+	// in: query
+	Name string `json:"name"`
+}
+
+type CommonHeaders struct {
+	// in: header
+	Rate int64 `json:"X-Rate"`
+}
+
+type CommonHeadersAlias = CommonHeaders
+
+// swagger:response embeddedAliasResponse
+type EmbeddedAliasResponse struct {
+	CommonHeadersAlias
+}

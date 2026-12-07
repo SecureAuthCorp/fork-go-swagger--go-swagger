@@ -248,7 +248,7 @@ func (r *responseBuilder) buildFromField(fld *types.Var, tpe types.Type, typable
 }
 
 func (r *responseBuilder) buildFromType(otpe types.Type, resp *spec.Response, seen map[string]bool) error {
-	switch tpe := otpe.(type) {
+	switch tpe := types.Unalias(otpe).(type) {
 	case *types.Pointer:
 		return r.buildFromType(tpe.Elem(), resp, seen)
 	case *types.Named:

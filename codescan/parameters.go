@@ -197,7 +197,7 @@ func (p *parameterBuilder) Build(operations map[string]*spec.Operation) error {
 }
 
 func (p *parameterBuilder) buildFromType(otpe types.Type, op *spec.Operation, seen map[string]spec.Parameter) error {
-	switch tpe := otpe.(type) {
+	switch tpe := types.Unalias(otpe).(type) {
 	case *types.Pointer:
 		return p.buildFromType(tpe.Elem(), op, seen)
 	case *types.Named:
